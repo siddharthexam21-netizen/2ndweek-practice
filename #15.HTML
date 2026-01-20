@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Syntax Demonstration - Selectors, Properties & Values</title>
+    <style>
+        /* ELEMENT SELECTOR - Applies to all matching HTML elements */
+        body {
+            background-color: #f4f4f4;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h1 {
+            color: #ffffff;
+            text-align: center;
+            background-color: #007bff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #007bff;
+            margin-top: 30px;
+            border-left: 4px solid #007bff;
+            padding-left: 15px;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        /* CLASS SELECTOR - Applies to elements with class="classname" */
+        .highlight {
+            background-color: #ffeb3b;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .box {
+            background-color: #e3f2fd;
+            border: 2px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        /* ID SELECTOR - Applies to element with id="idname" (unique) */
+        #main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ATTRIBUTE SELECTOR - Applies to elements with specific attributes */
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 300px;
+            font-size: 14px;
+        }
+
+        button[class="btn"] {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+
+        button[class="btn"]:hover {
+            background-color: #0056b3;
+            transition: 0.3s ease-in-out;
+        }
+
+        /* CODE DISPLAY STYLING */
+        .code-example {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            border-left: 3px solid #007bff;
+            padding: 12px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            border-radius: 4px;
+        }
+
+        /* TABLE STYLING */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* LIST STYLING */
+        ul {
+            padding-left: 30px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* LINK STYLING */
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div id="main-container">
+        <h1>CSS SYNTAX DEMONSTRATION</h1>
+        <p style="text-align: center; margin: 0; font-size: 14px; color: #666;">
+            Understanding Selectors, Properties, and Values
+        </p>
+
+        <h2>1. What is CSS?</h2>
+        <div class="box">
+            <p>CSS (Cascading Style Sheets) is used to style HTML documents. It consists of selectors, properties, and values that control how elements appear.</p>
+        </div>
+
+        <h2>2. CSS SELECTOR TYPES</h2>
+
+        <h3 style="color: #333; margin-left: 15px;">A. Element Selectors</h3>
+        <div class="box">
+            <p>Element selectors target HTML elements by their tag name.</p>
+            <div class="code-example">
+h1 {
+    color: white;
+    background-color: #007bff;
+    padding: 20px;
+}
+
+p {
+    color: #555;
+    font-size: 16px;
+}
+            </div>
+            <p><strong>Example Output:</strong> The h1 and p tags above use element selectors.</p>
+        </div>
+
+        <h3 style="color: #333; margin-left: 15px;">B. Class Selectors</h3>
+        <div class="box">
+            <p>Class selectors target elements with a specific class using a <span class="highlight">dot (.)</span> notation.</p>
+            <div class="code-example">
+.highlight {
+    background-color: yellow;
+    padding: 5px 10px;
+    font-weight: bold;
+}
+
+.box {
+    background-color: #e3f2fd;
+    border: 2px solid #007bff;
+    padding: 15px;
+}
+            </div>
+            <p><strong>Example:</strong> This word is <span class="highlight">highlighted</span> using the .highlight class.</p>
+            <div class="success">✓ This uses the .success class</div>
+            <div class="warning">⚠ This uses the .warning class</div>
+        </div>
+
+        <h3 style="color: #333; margin-left: 15px;">C. ID Selectors</h3>
+        <div class="box">
+            <p>ID selectors target a unique element using a <span class="highlight">hash (#)</span> notation. IDs should be unique on a page.</p>
+            <div class="code-example">
+#main-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 20px;
+}
+            </div>
+            <p><strong>Note:</strong> This entire container uses the #main-container ID selector.</p>
+        </div>
+
+        <h3 style="color: #333; margin-left: 15px;">D. Attribute Selectors</h3>
+        <div class="box">
+            <p>Attribute selectors target elements based on their attributes.</p>
+            <div class="code-example">
+input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+button[class="btn"] {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+}
+            </div>
+            <p><strong>Try it:</strong></p>
+            <input type="text" placeholder="This uses input[type='text'] selector">
+            <button class="btn">Click Me</button>
+        </div>
+
+        <h2>3. CSS PROPERTIES AND VALUES</h2>
+        <table>
+            <tr>
+                <th>Property</th>
+                <th>Description</th>
+                <th>Example Values</th>
+            </tr>
+            <tr>
+                <td>color</td>
+                <td>Sets text color</td>
+                <td>red, #007bff, rgb(0,123,255)</td>
+            </tr>
+            <tr>
+                <td>background-color</td>
+                <td>Sets background color</td>
+                <td>#f4f4f4, white, rgba(0,0,0,0.1)</td>
+            </tr>
+            <tr>
+                <td>font-size</td>
+                <td>Sets text size</td>
+                <td>16px, 1.5em, 120%</td>
+            </tr>
+            <tr>
+                <td>font-weight</td>
+                <td>Sets text thickness</td>
+                <td>normal, bold, 700</td>
+            </tr>
+            <tr>
+                <td>padding</td>
+                <td>Sets inner spacing</td>
+                <td>10px, 10px 20px, 10px 20px 15px</td>
+            </tr>
+            <tr>
+                <td>margin</td>
+                <td>Sets outer spacing</td>
+                <td>15px, 10px 20px, auto</td>
+            </tr>
+            <tr>
+                <td>border</td>
+                <td>Sets border</td>
+                <td>1px solid #ddd, 2px dashed red</td>
+            </tr>
+            <tr>
+                <td>border-radius</td>
+                <td>Sets rounded corners</td>
+                <td>5px, 50%, 10px 20px</td>
+            </tr>
+            <tr>
+                <td>text-align</td>
+                <td>Aligns text</td>
+                <td>left, center, right, justify</td>
+            </tr>
+            <tr>
+                <td>width / height</td>
+                <td>Sets dimensions</td>
+                <td>300px, 100%, 50vh, auto</td>
+            </tr>
+        </table>
+
+        <h2>4. CSS SYNTAX STRUCTURE</h2>
+        <div class="code-example">
+Selector {
+    property1: value1;
+    property2: value2;
+    property3: value3;
+    property4: value4;
+}
+
+Example:
+.my-class {
+    color: white;
+    background-color: #007bff;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+        </div>
+
+        <h2>5. PSEUDO-CLASSES</h2>
+        <div class="box">
+            <p>Pseudo-classes select elements in a specific state:</p>
+            <ul>
+                <li><span class="highlight">:hover</span> - When user hovers over element</li>
+                <li><span class="highlight">:active</span> - When element is being clicked</li>
+                <li><span class="highlight">:focus</span> - When element has keyboard focus</li>
+                <li><span class="highlight">:nth-child(n)</span> - Selects the nth child element</li>
+                <li><span class="highlight">:first-child</span> - Selects the first child</li>
+                <li><span class="highlight">:last-child</span> - Selects the last child</li>
+            </ul>
+            <p><strong>Example:</strong> <a href="#">Hover over this link to see :hover pseudo-class in action</a></p>
+        </div>
+
+        <h2>6. COMPLETE CSS SELECTOR EXAMPLES</h2>
+        <div class="box">
+            <p><strong>Element Selector:</strong> <span class="code-example" style="display: inline-block;">p { color: blue; }</span></p>
+            <p><strong>Class Selector:</strong> <span class="code-example" style="display: inline-block;">.highlight { background-color: yellow; }</span></p>
+            <p><strong>ID Selector:</strong> <span class="code-example" style="display: inline-block;">#main { padding: 20px; }</span></p>
+            <p><strong>Attribute Selector:</strong> <span class="code-example" style="display: inline-block;">input[type="text"] { border: 1px solid #ddd; }</span></p>
+        </div>
+
+        <h2>7. SUMMARY</h2>
+        <div class="success">
+            <strong>Key Points:</strong>
+            <ul>
+                <li>CSS uses <strong>Selectors</strong> to target HTML elements</li>
+                <li>Each selector has <strong>Properties</strong> that define styles</li>
+                <li>Each property has a <strong>Value</strong> that sets the style</li>
+                <li>Use <strong>. (dot)</strong> for class selectors</li>
+                <li>Use <strong># (hash)</strong> for ID selectors</li>
+                <li>Use <strong>element name</strong> for element selectors</li>
+                <li>Use <strong>attribute syntax</strong> for attribute selectors</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
